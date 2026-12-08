@@ -17,6 +17,8 @@
     "shortDescription": "Gere imagens, vídeos e áudio com sua conta Balangandan",
     "longDescription": "Conecta o Codex ao MCP remoto do Balangandan com OAuth. Consulte modelos, créditos, projetos e histórico, cote antes de gerar e recupere os arquivos duráveis.",
     "developerName": "Balangandan",
+    "logo": "./assets/vigia-icon.svg",
+    "composerIcon": "./assets/vigia-icon.svg",
     "category": "Design",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://balangandan.com.br",

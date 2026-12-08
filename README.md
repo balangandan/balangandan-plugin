@@ -11,29 +11,27 @@ by itself; you authorize (and revoke) it on the website.
 
 ## Instalação / Install
 
+**Claude (claude.ai / app)** — Customize → Connectors → + Add → Add custom connector;
+nome `Balangandan`, URL `https://balangandan.com.br/api/mcp`, depois **Connect**.
+Com a skill: Customize → Plugins → Add marketplace → `balangandan/balangandan-plugin`.
+
 **Claude Code**
 
-```text
-/plugin marketplace add balangandan/balangandan-plugin
-/plugin install balangandan@balangandan
+```sh
+claude plugin marketplace add balangandan/balangandan-plugin && claude plugin install balangandan@balangandan
 ```
 
-Claude Code 2.1.275+: `/plugin install balangandan --marketplace balangandan/balangandan-plugin`.
 Depois abra `/mcp`, selecione `plugin:balangandan:balangandan` e autentique.
-
-**Claude (claude.ai / Desktop)** — Customize → Plugins → Add → Add marketplace →
-`balangandan/balangandan-plugin`; adicione o plugin e conecte o conector na aba
-**Connectors**.
+Só o MCP / MCP only:
+`claude mcp add --transport http --scope user balangandan https://balangandan.com.br/api/mcp && claude mcp login balangandan`.
 
 **Codex**
 
 ```sh
-codex plugin marketplace add balangandan/balangandan-plugin
-codex plugin add balangandan@balangandan
+codex mcp add balangandan --url https://balangandan.com.br/api/mcp && codex mcp login balangandan
 ```
 
-Só o MCP / MCP only: `codex mcp add balangandan --url https://balangandan.com.br/api/mcp`
-e `codex mcp login balangandan`.
+Com a skill / with the skill: `codex plugin marketplace add balangandan/balangandan-plugin && codex plugin add balangandan@balangandan && codex mcp login balangandan`.
 
 **Antigravity**
 
@@ -41,8 +39,20 @@ e `codex mcp login balangandan`.
 agy plugin install https://github.com/balangandan/balangandan-plugin
 ```
 
-**Cursor / VS Code** — adicione um servidor MCP HTTP com a URL
-`https://balangandan.com.br/api/mcp`.
+**opencode**
+
+```sh
+opencode mcp add balangandan --url https://balangandan.com.br/api/mcp --global && opencode mcp auth balangandan
+```
+
+**Outros agentes / other agents** (Cursor, VS Code, Windsurf, Zed e outros; inclusive Claude Code só com o MCP)
+
+```sh
+npx add-mcp https://balangandan.com.br/api/mcp --name balangandan -g
+```
+
+**Cursor** — em `~/.cursor/mcp.json`, dentro de `mcpServers`:
+`"balangandan": {"url": "https://balangandan.com.br/api/mcp"}`.
 
 ## Conteúdo / Contents
 
